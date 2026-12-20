@@ -1,0 +1,65 @@
+{
+  "replication_id": "FL-ZIC-YYYY-NNN",
+  "capture_date": "2026-12-20",
+  "instrumentation_tier": "B",
+  "computer": {
+    "form_factor": "desktop",
+    "manufacturer_model": "REPLACE",
+    "cpu": "REPLACE",
+    "cpu_core_count": null,
+    "ram_gb": 16,
+    "ram_channels_speed": "REPLACE",
+    "gpu": "REPLACE",
+    "gpu_vram_gb": null,
+    "storage": "REPLACE"
+  },
+  "operating_system": {
+    "name": "Windows 11",
+    "build": "REPLACE",
+    "execution_environment": "native",
+    "power_mode": "REPLACE",
+    "power_throttling_notes": "REPLACE",
+    "background_task_controls": "Describe controls and remaining background activity."
+  },
+  "runtime": {
+    "engine": "REPLACE",
+    "version": "REPLACE",
+    "commit": null,
+    "primary_model": "REPLACE",
+    "primary_model_hash": null,
+    "light_model": null,
+    "light_model_hash": null,
+    "quantization": "REPLACE",
+    "context_length": 8192,
+    "temperature": 0.0,
+    "seed": 42
+  },
+  "electrical_boundary": {
+    "devices_included": [
+      "PC tower only"
+    ],
+    "devices_excluded": [
+      "monitor",
+      "speakers",
+      "desk lighting"
+    ],
+    "battery_state": null,
+    "gross_or_net_primary": "gross"
+  },
+  "meter": {
+    "method": "local_api_smart_meter",
+    "model": "REPLACE",
+    "accuracy": "REPLACE",
+    "sampling_hz": 1,
+    "calibration_date": null,
+    "notes": "Use batch integration; do not claim direct per-request wall energy."
+  },
+  "idle_trace": {
+    "duration_s": 300,
+    "mean_w": null,
+    "sd_w": null,
+    "stable": null
+  },
+  "ambient_temperature_c": null,
+  "notes": "Replace every REPLACE/null with actual values or explicit unmeasured status."
+}

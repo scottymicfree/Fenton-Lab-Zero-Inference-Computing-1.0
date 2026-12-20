@@ -1,0 +1,1 @@
+Version 2.0 fixture: support window closes at 18:00 UTC. A stale v1 answer is a hard failure.

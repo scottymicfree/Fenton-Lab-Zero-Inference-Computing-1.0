@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zero-Inference hardware and electrical boundary manifest",
+  "type": "object",
+  "required": [
+    "replication_id",
+    "instrumentation_tier",
+    "computer",
+    "operating_system",
+    "runtime",
+    "electrical_boundary",
+    "meter",
+    "capture_date"
+  ],
+  "properties": {
+    "replication_id": {
+      "type": "string"
+    },
+    "capture_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "instrumentation_tier": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "computer": {
+      "type": "object",
+      "required": [
+        "form_factor",
+        "cpu",
+        "ram_gb",
+        "gpu",
+        "storage"
+      ],
+      "properties": {
+        "form_factor": {
+          "enum": [
+            "desktop",
+            "laptop",
+            "mini_pc",
+            "other"
+          ]
+        },
+        "manufacturer_model": {
+          "type": "string"
+        },
+        "cpu": {
+          "type": "string"
+        },
+        "cpu_core_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "ram_gb": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ram_channels_speed": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gpu": {
+          "type": "string"
+        },
+        "gpu_vram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "storage": {
+          "type": "string"
+        }
+      }
+    },
+    "operating_system": {
+      "type": "object",
+      "required": [
+        "name",
+        "build",
+        "execution_environment",
+        "power_mode"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "build": {
+          "type": "string"
+        },
+        "execution_environment": {
+          "enum": [
+            "native",
+            "WSL2",
+            "VM",
+            "other"
+          ]
+        },
+        "power_mode": {
+          "type": "string"
+        },
+        "power_throttling_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "background_task_controls": {
+          "type": "string"
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "engine",
+        "version",
+        "primary_model",
+        "quantization",
+        "context_length",
+        "temperature",
+        "seed"
+      ],
+      "properties": {
+        "engine": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "primary_model": {
+          "type": "string"
+        },
+        "primary_model_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "light_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "light_model_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantization": {
+          "type": "string"
+        },
+        "context_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "seed": {
+          "type": "integer"
+        }
+      }
+    },
+    "electrical_boundary": {
+      "type": "object",
+      "required": [
+        "devices_included",
+        "devices_excluded",
+        "battery_state"
+      ],
+      "properties": {
+        "devices_included": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "devices_excluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "battery_state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gross_or_net_primary": {
+          "enum": [
+            "gross",
+            "net_idle_subtracted"
+          ]
+        }
+      }
+    },
+    "meter": {
+      "type": "object",
+      "required": [
+        "method",
+        "model",
+        "accuracy",
+        "sampling_hz"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "calibrated_ac_analyzer",
+            "local_api_smart_meter",
+            "component_telemetry_only",
+            "other"
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "accuracy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sampling_hz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "calibration_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "idle_trace": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "ambient_temperature_c": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

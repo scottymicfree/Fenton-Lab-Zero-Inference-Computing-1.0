@@ -1,0 +1,60 @@
+{
+  "replication_id": "FL-ZIC-YYYY-NNN",
+  "protocol_version": "1.0",
+  "task_suite_id": "zic-starter-0.1",
+  "task_suite_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "verifier_version": "starter-verifier-0.1",
+  "code_commit": null,
+  "router_policy_version": null,
+  "cache_policy_version": null,
+  "conditions": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "block_plan": {
+    "planned_blocks": 5,
+    "condition_order": [
+      [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      [
+        "B",
+        "D",
+        "A",
+        "C"
+      ],
+      [
+        "C",
+        "A",
+        "D",
+        "B"
+      ],
+      [
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      [
+        "A",
+        "C",
+        "B",
+        "D"
+      ]
+    ],
+    "random_seed": 42,
+    "warmup_policy": "Separate warm-up tasks; exclude from analysis.",
+    "cache_initial_state": "Reset to declared condition-specific state before each condition."
+  },
+  "quality_gate": {
+    "minimum_overall_success_rate": 0.95,
+    "minimum_per_stratum_success_rate": 0.9,
+    "non_inferiority_margin_pp": 2.0
+  },
+  "notes": "These quality thresholds are example preregistration values; justify and set before collecting data."
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zero-Inference run configuration",
+  "type": "object",
+  "required": [
+    "replication_id",
+    "protocol_version",
+    "task_suite_id",
+    "task_suite_sha256",
+    "verifier_version",
+    "conditions",
+    "block_plan"
+  ],
+  "properties": {
+    "replication_id": {
+      "type": "string"
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "task_suite_id": {
+      "type": "string"
+    },
+    "task_suite_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "verifier_version": {
+      "type": "string"
+    },
+    "code_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "router_policy_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cache_policy_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "minItems": 4,
+      "uniqueItems": true
+    },
+    "block_plan": {
+      "type": "object",
+      "required": [
+        "planned_blocks",
+        "condition_order",
+        "random_seed"
+      ],
+      "properties": {
+        "planned_blocks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "condition_order": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          }
+        },
+        "random_seed": {
+          "type": "integer"
+        },
+        "warmup_policy": {
+          "type": "string"
+        },
+        "cache_initial_state": {
+          "type": "string"
+        }
+      }
+    },
+    "quality_gate": {
+      "type": "object",
+      "properties": {
+        "minimum_overall_success_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minimum_per_stratum_success_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "non_inferiority_margin_pp": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

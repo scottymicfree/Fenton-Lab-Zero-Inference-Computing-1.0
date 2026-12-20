@@ -1,0 +1,1 @@
+Demo reference: The sample service is named Northstar. Its test region is Region Blue. Use these facts consistently across follow-up questions.

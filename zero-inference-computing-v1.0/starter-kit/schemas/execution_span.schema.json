@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zero-Inference execution span JSONL record",
+  "type": "object",
+  "required": [
+    "replication_id",
+    "run_block_id",
+    "condition",
+    "root_request_id",
+    "span_id",
+    "span_attempt",
+    "task_stratum",
+    "task_id",
+    "event_type",
+    "timestamp_start",
+    "timestamp_end",
+    "route_decision",
+    "cache_status",
+    "verified_pass",
+    "failure_mode"
+  ],
+  "properties": {
+    "replication_id": {
+      "type": "string"
+    },
+    "run_block_id": {
+      "type": "string"
+    },
+    "condition": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "root_request_id": {
+      "type": "string"
+    },
+    "span_id": {
+      "type": "string"
+    },
+    "parent_span_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "span_attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "task_stratum": {
+      "enum": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "dispatch",
+        "cache_lookup",
+        "route",
+        "model_call",
+        "tool_call",
+        "verify",
+        "repair",
+        "complete",
+        "failure"
+      ]
+    },
+    "timestamp_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timestamp_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "route_decision": {
+      "type": "string"
+    },
+    "policy_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cache_status": {
+      "enum": [
+        "not_used",
+        "miss",
+        "hit_valid",
+        "hit_false_semantic",
+        "hit_stale_invalidated"
+      ]
+    },
+    "entry_age_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "tokens_prefill": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "tokens_cached": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "tokens_decode": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "latency_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "energy_wall_gross_j": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "energy_wall_net_j": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "energy_allocation_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "energy_rapl_j": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "energy_nvml_j": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "peak_ram_mb": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "peak_vram_mb": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "swap_delta_mb": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "verified_pass": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "failure_mode": {
+      "enum": [
+        "none",
+        "wrong_answer",
+        "schema_error",
+        "stale_cache",
+        "misroute",
+        "timeout",
+        "oom",
+        "swap",
+        "thermal_throttle",
+        "verifier_error",
+        "other"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

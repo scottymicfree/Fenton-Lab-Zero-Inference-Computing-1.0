@@ -1,0 +1,2 @@
+replication_id,block_id,condition,batch_id,start_utc,end_utc,meter_model,sampling_hz,energy_gross_wh,idle_reference_wh,energy_net_wh,ambient_c,notes
+FL-ZIC-YYYY-NNN,1,A,batch-001,,,,,,,,,

@@ -1,0 +1,1 @@
+Version 1.0 fixture: support window closes at 17:00 UTC. Replicator must mutate this fixture to v2 and verify cache invalidation.

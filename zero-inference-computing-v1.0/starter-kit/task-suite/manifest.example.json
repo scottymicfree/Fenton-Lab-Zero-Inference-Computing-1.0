@@ -1,0 +1,59 @@
+{
+  "task_suite_id": "zic-starter-0.1",
+  "status": "illustrative_seed_only",
+  "description": "Small examples to demonstrate schema shape. Not statistically adequate for a full replication.",
+  "strata": {
+    "S1": "deterministic",
+    "S2": "repeatable factual",
+    "S3": "repeated context",
+    "S4": "novel reasoning",
+    "S5": "shifted/stale inputs"
+  },
+  "tasks": [
+    {
+      "task_id": "S1-001",
+      "stratum": "S1",
+      "prompt": "Convert 2.5 kilometres to metres.",
+      "expected": "2500",
+      "verifier": "exact_numeric"
+    },
+    {
+      "task_id": "S1-002",
+      "stratum": "S1",
+      "prompt": "Parse the JSON string {\"ok\":true} and return the value of ok.",
+      "expected": true,
+      "verifier": "exact_boolean"
+    },
+    {
+      "task_id": "S2-001",
+      "stratum": "S2",
+      "prompt": "According to the supplied static test note, what is the project code?",
+      "source_fixture": "fixtures/project_note.txt",
+      "expected": "FL-DEMO-17",
+      "verifier": "exact_string"
+    },
+    {
+      "task_id": "S3-001",
+      "stratum": "S3",
+      "prompt": "Using the supplied reference document, answer two follow-up questions without changing the source facts.",
+      "source_fixture": "fixtures/reference_brief.txt",
+      "expected": "See rubric to be authored by replicator",
+      "verifier": "human_blinded_rubric"
+    },
+    {
+      "task_id": "S4-001",
+      "stratum": "S4",
+      "prompt": "Diagnose the bug in a provided unfamiliar function and propose a patch.",
+      "expected": "Hidden tests required",
+      "verifier": "sandbox_tests"
+    },
+    {
+      "task_id": "S5-001",
+      "stratum": "S5",
+      "prompt": "Answer a question from a source file after its version has been changed; stale cached state must be rejected.",
+      "source_fixture": "fixtures/versioned_policy_v1.txt",
+      "expected": "Use v2 value after mutation",
+      "verifier": "freshness_gate"
+    }
+  ]
+}
